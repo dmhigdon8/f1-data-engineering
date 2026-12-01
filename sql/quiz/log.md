@@ -548,3 +548,66 @@ The bot appends one block per answer. A `pass` here does not change the skill lo
 - reason: "push origin main sends laptop main; commit stays on working; override from repaired"
 - gap: "none"
 - correction: "none"
+
+## 2026-12-01 rebase-replays-your-commits
+- question_id: rebase-replays-your-commits
+- rep: no
+- verdict: miss
+- answer: "replaces working with main; lose commits main did not have"
+- reason: "merge combines working commits with latest from main; repair: guess they get replayed on top of main"
+- gap: "had replay on repair; still needs new commits + working label moves, and merge keeps old commits with one two-parent commit"
+- correction: "Rebase copies this branch's unique commits onto the tip of the other as new commits, then points this branch at them. Merge adds one two-parent commit and leaves the old commits."
+
+## 2026-12-01 feature-reaches-main-without-working
+- question_id: feature-reaches-main-without-working
+- rep: no
+- verdict: miss
+- answer: "not to working first; git push f1-feature origin main"
+- reason: "can go straight to main; repair: F1afeature"
+- gap: "push names main, not feature; publish with git push origin feature, then PR merge into main"
+- correction: "Commit in the feature folder, then git push origin feature. PR from feature into main; merge updates GitHub main. working is not a stop."
+
+## 2026-12-01 worktree-commit-stays-in-its-folder
+- question_id: worktree-commit-stays-in-its-folder
+- rep: no
+- verdict: pass
+- answer: "nothing in the original folder; feature has the new commit"
+- reason: "committed to feature"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-01 origin-is-the-github-remote
+- question_id: origin-is-the-github-remote
+- rep: no
+- verdict: repaired
+- answer: "origin is GitHub; laptop is remote"
+- reason: "pull changes local working from origin working; repair: laptop is local, GitHub is remote/origin"
+- gap: "called laptop the remote at first"
+- correction: "none"
+
+## 2026-12-01 dead-group-by
+- question_id: dead-group-by
+- rep: no
+- verdict: pass
+- answer: "Nothing"
+- reason: "already at the grain of the group by, so group by has no impact"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-01 checkout-does-not-fetch
+- question_id: checkout-does-not-fetch
+- rep: no
+- verdict: miss
+- answer: "main bookmarks updated to reflect origin main latest"
+- reason: "checkout updates bookmarks but not files; repair: local bookmarks; after checkout reflects GitHub main"
+- gap: "files match laptop main (can be behind GitHub); checkout does not fetch or move bookmarks"
+- correction: "Checkout switches the folder to the laptop's main. git pull brings in GitHub commits the laptop does not have yet."
+
+## 2026-12-01 fetch-vs-pull
+- question_id: fetch-vs-pull
+- rep: no
+- verdict: pass
+- answer: "fetch updates bookmarks; pull updates bookmarks and merges so local reflects origin working"
+- reason: "different commands; override from repaired — first answer already held fetch=bookmarks, pull=bookmarks+merge"
+- gap: "none"
+- correction: "none"
