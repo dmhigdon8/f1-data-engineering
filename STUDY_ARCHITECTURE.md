@@ -34,6 +34,15 @@ Joe Reis’s Mixed Model Arts (and the earlier *Fundamentals of Data Engineering
 
 Reis’s point: camps stack; they do not replace each other. Go deep in **analytics / dimensional** (your gym). Get *competent literacy* in the rest so you can talk across teams and not confuse “where I query” with “what the data is.”
 
+### Locked answers (2026-12-01)
+
+| Question | Answer |
+|----------|--------|
+| 10h budget | **Includes** Dell proof + phone quiz. Architecture ≤2h inside that 10. |
+| Work role | Mostly **queries** Snowflake, but many business transforms are already materializations he built — train the **model-owner** mindset even before formal ownership of the warehouse. |
+| Architecture start | **Both:** 30-min F1 stack map *and* Mixed Model Arts grain chapters in the same week (not one or the other). |
+| Architecture quiz cards | Write into `card.md` **only after a cold explain fails** — not after Week 1 by default. |
+
 ---
 
 ## Plain answers: warehouse, lake, mart, lakehouse, Snowflake
@@ -76,7 +85,20 @@ Jolpica API
   → sql/drills             ≈ consumer queries (you)
 ```
 
-At work, someone else’s dbt (or similar) likely lands comparable layers *inside* Snowflake. Same ideas; different host.
+At work, comparable layers live *inside* Snowflake. Same ideas; different host.
+
+### Work transfer: query user → model owner
+
+You already materialize transforms to answer business questions. That is modeling — often without calling it that. The upgrade is not “get permission to own Snowflake.” It is **owning the judgments** a model owner would make before and after the `CREATE TABLE AS`:
+
+| Before you materialize | After it exists |
+|------------------------|-----------------|
+| What is the **grain** of one row? | Would `unique` / `not_null` on the grain key fail? |
+| What **keys** join to trusted dims/facts? | Does a retry or a late reload **duplicate**? |
+| Is this a **staging** cleanse or a **mart** answer? | Can you say the business question in one sentence the table answers? |
+| What would make the number **wrong** tomorrow? | Snowflake dialect vs the Postgres drill — same idea, named difference |
+
+Practice that on F1 first (Dell proofs already do). Once a week, pick one work materialization and write five lines: grain, keys, staging-vs-mart, failure mode, test that would catch it. That is the bridge from “I query Snowflake” to “I approach this like I own the model.”
 
 ---
 
@@ -100,7 +122,7 @@ Bank growth stays tight (`sql/quiz/BOT.md`): missing concepts and contrast cards
 
 **Do not add now:** a card per modeling camp, vector math, graph traversals, feature-store APIs.
 
-**Add only after one reading pass + a miss or explicit ask** (proposed ids, not yet in `card.md`):
+**Add only after a cold explain fails** (or he explicitly asks). Reading pass alone does not write cards. Proposed ids (not yet in `card.md`):
 
 | Proposed id | Discrimination |
 |-------------|----------------|
@@ -109,6 +131,7 @@ Bank growth stays tight (`sql/quiz/BOT.md`): missing concepts and contrast cards
 | `lakehouse-adds-table-semantics` | Lake files + warehouse controls/SQL |
 | `snowflake-is-warehouse-first` | Default mental model; lakehouse features are additive |
 | `staging-vs-marts-intent` | Source-shaped clean vs analytics grain (ties to dbt) |
+| `materialize-owns-grain` | A work CTAS/table answers one grain; name the key and the fail |
 
 **Visual coaching (approved):** for graph-shaped misses (rebase vs merge, fetch bookmarks, worktree folders), the quiz key may include an ASCII commit graph in `correction`, and teach-after-miss may redraw it. Phone still grades from required ideas first; the picture is for solidifying after the grade.
 
@@ -116,15 +139,16 @@ Bank growth stays tight (`sql/quiz/BOT.md`): missing concepts and contrast cards
 
 ## 10-hour week curriculum (template)
 
-Assumes **~10 focused hours outside core work**, including Dell proof + phone quiz. Adjust days; keep the **caps**.
+**Budget:** ~10 focused hours **including** Dell proof + phone quiz (confirmed 2026-12-01). Architecture is inside that envelope, not on top. Adjust days; keep the **caps**.
 
 ### Caps (non-negotiable)
 
 1. **One Dell proof / night** when you have a Dell session — freshness (shaky) until strong, then Phase 2 queue.  
 2. **Phone quiz 2–3 cards** most days you study — due misses first (`rebase-replays-your-commits` is open).  
 3. **No new sport / pit stops / semantic product build** in the coaching gym.  
-4. **Architecture reading ≤ 2h/week** until freshness is strong.  
-5. Books do not jump the SQL/dbt queue; they ride beside it.
+4. **Architecture reading ≤ 2h/week** until freshness is strong (part of the 10, not extra).  
+5. Books do not jump the SQL/dbt queue; they ride beside it.  
+6. Architecture phone cards only after a **cold explain fails**.
 
 ### Weekly blocks (~10h)
 
@@ -132,21 +156,21 @@ Assumes **~10 focused hours outside core work**, including Dell proof + phone qu
 |-------|------:|------|
 | A · Dell proof + grade | 1.5–2 | STATUS path: later-day freshness, then Phase 2 |
 | B · Phone retrieval | 1–1.5 | Due misses + spaced returns; ask for a diagram after a graph miss |
-| C · SQL mileage | 3 | Rewrite a strong drill in Snowflake dialect; or new drill; EXPLAIN once/week |
+| C · SQL mileage | 2.5–3 | Rewrite a strong drill in Snowflake dialect; or new drill; EXPLAIN once/week |
 | D · dbt depth | 1.5–2 | After freshness strong: intermediate → incremental → macro → CI |
-| E · Architecture literacy | 1.5–2 | This file + Mixed Model Arts grain chapters + FDE storage chapters |
-| F · Work transfer | 0.5–1 | One paragraph: “where would this show up in our Snowflake stack?” |
+| E · Architecture literacy | 1.5–2 | Week 1: F1 stack map **and** MMA grain start; then warehouse/lake/mart + FDE storage |
+| F · Work transfer | 0.5–1 | Five lines on one **work** materialization: grain, keys, staging-vs-mart, fail mode, test |
 
 ### Example calendar (Mon start — swap freely)
 
 | Day | ~Time | Focus |
 |-----|------:|-------|
 | Mon | 1.5h | **A** Dell proof (freshness cold). Close with git steps if pushing. |
-| Tue | 1.5h | **B** phone (rebase + one other due) + **E** 30–45m warehouse/lake/mart read |
+| Tue | 1.5h | **B** phone (rebase + one other due) + **E** 30–45m **F1 path map** (label lake / landing / staging / mart) |
 | Wed | 1.5h | **C** Snowflake-dialect rewrite of a strong drill |
 | Thu | 1.5h | **D** dbt (or second freshness proof if still shaky) |
-| Fri | 1h | **B** phone spaced returns + **F** work-transfer note |
-| Sat | 2h | **E** Mixed Model Arts grain / identity / time exercises on F1 tables |
+| Fri | 1h | **B** phone spaced returns + **F** five-line note on one work materialization |
+| Sat | 2h | **E** Mixed Model Arts grain / identity / time on `fct_race_results` (same week as the F1 map) |
 | Sun | 1h | **C** light SQL or cold grain narration without opening answers |
 
 If a week is only 6–8h, cut **E** first, then Saturday depth — never cut **A** or open phone misses.
@@ -155,10 +179,10 @@ If a week is only 6–8h, cut **E** first, then Saturday depth — never cut **A
 
 | Week | Architecture outcome | Gym outcome |
 |------|----------------------|-------------|
-| 1 | Say warehouse / lake / mart / lakehouse / Snowflake in your own words; map F1 path | Freshness later-day cold → strong |
-| 2 | Read Mixed Model Arts grain chapters; one exercise on `fct_race_results` | Start Phase 2c intermediate *or* keep mileage if shaky |
+| 1 | F1 stack map **and** MMA grain chapters started; say warehouse/lake/mart/lakehouse/Snowflake cold | Freshness later-day cold → strong |
+| 2 | One MMA exercise on `fct_race_results`; one work materialization five-liner | Start Phase 2c intermediate *or* keep mileage if shaky |
 | 3 | FDE-style storage: why separate compute/storage matters (Snowflake warehouses) | Incremental path or relationship/singular mileage |
-| 4 | Optional: add 2–3 architecture phone cards *only if* a cold explain still fails | CI / macro proof when ready |
+| 4 | Add architecture phone cards **only if** a cold explain of week-1 ideas still fails | CI / macro proof when ready |
 
 ---
 
@@ -214,12 +238,14 @@ Goals (priority order — do not invert):
 4) Later: AI infrastructure on trusted data (semantic meaning, then features/vectors) — do not front-load
 
 Constraints:
-- ~10 hours/week outside work
+- ~10 hours/week including Dell proof + phone quiz (architecture ≤2h inside that)
 - He already has a practice gym: Postgres + dbt F1 marts, phone retrieval quiz, one graded proof per Dell session
+- At work he mostly queries Snowflake but materializes many of his own transforms; resources should reinforce model-owner judgment (grain, keys, tests), not only “how to SELECT”
 - Do NOT recommend replacing drills with a long video course
 - Prefer: short chapters, Substack essays, official docs, one YouTube explainer per topic
 - He already owns Mixed Model Arts (Reis). He does not yet own Fundamentals of Data Engineering or Kimball Toolkit
 - Company uses Snowflake; home gym is Postgres + dbt
+- Quiz cards for architecture only after a cold explain fails — do not build a flashcard curriculum
 
 Task:
 1) Suggest 8–12 concrete resources (title, link if public, why it fits, estimated minutes)
@@ -265,17 +291,7 @@ rebase (replay as new commits, working moves):
 
 ---
 
-## Follow-ups this track needs from you
-
-Answer when you have signal; the template can tighten:
-
-1. Does the ~10h **include** Dell + phone, or is it only extra study on top?  
-2. At work, do you mostly **query** Snowflake marts, or also **own** models/tests/loads?  
-3. Prefer starting architecture with **map-your-F1-stack** (30 min) or **Mixed Model Arts grain chapters** first?  
-4. Should proposed architecture quiz ids be written into `card.md` after Week 1, or only after a cold explain fails?
-
----
-
 ## Decision log
 
 - **2026-12-01:** Architecture literacy approved as a thin parallel track. Phone bank does **not** get a modeling syllabus dump. Mixed Model Arts grain chapters unlock now (dbt grain test already strong). Visuals approved for graph-shaped quiz repairs. Full curriculum binge still rejected; this file is the map.
+- **2026-12-01 (answers):** 10h includes Dell + phone. Work stance = model-owner judgments on materializations he already builds. Start with **both** F1 stack map and MMA grain in week 1. Architecture quiz cards only after a cold explain fails.
