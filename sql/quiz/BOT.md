@@ -39,6 +39,8 @@ These override older “one pass parks forever” habits.
 3. Otherwise pick the first **due** id in Ask next:
    - Due now: open misses, `needs-cold` with `due:` on or before today, new unfinished cards, and spaced returns with `due:` on or before today.
    - Skip an id that today's log already marks `pass`, `repaired`, or a later-day cold pass — unless he asked for a rep.
+   - Open misses always beat spaced returns. While `rebase-replays-your-commits` is an open miss, prefer it when due.
+   - **SQL/dbt bias (2026-12-01):** After that rebase open miss is gone, when several spaced returns are due, prefer SQL/window/dbt/yaml cards over git/worktree/remote cards unless he asked for git or the latest Dell miss in `progress.md` Where he is was git. Still interleave; do not stack three git cards.
    - If every due id is already graded today, pick the next not-yet-due unfinished id, or rep the most recent `miss`.
 4. Send only that question's text from `card.md`. No hint, no choices, no SQL, no sentence from `key.md`.
 5. Stop. Do not edit files yet. Do not open a pull request.

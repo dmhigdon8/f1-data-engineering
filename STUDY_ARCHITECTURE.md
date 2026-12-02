@@ -143,23 +143,26 @@ Bank growth stays tight (`sql/quiz/BOT.md`): missing concepts and contrast cards
 
 ### Caps (non-negotiable)
 
-1. **One Dell proof / night** when you have a Dell session — freshness (shaky) until strong, then Phase 2 queue.  
-2. **Phone quiz 2–3 cards** most days you study — due misses first (`rebase-replays-your-commits` is open).  
+1. **One Dell proof / night** when you have a Dell session — freshness (shaky) until strong, then Phase 2 queue. Clear freshness before new plan/architecture file work.  
+2. **Phone quiz 2–3 cards** most days you study — open misses first (`rebase-replays-your-commits` while open). After that miss is gone, bias spaced returns to SQL/dbt over git.  
 3. **No new sport / pit stops / semantic product build** in the coaching gym.  
-4. **Architecture reading ≤ 2h/week** until freshness is strong (part of the 10, not extra).  
+4. **Architecture reading ≤ 2h/week** until freshness is strong (part of the 10, not extra). MMA grain OK inside this slot.  
 5. Books do not jump the SQL/dbt queue; they ride beside it.  
-6. Architecture phone cards only after a **cold explain fails**.
+6. Architecture phone cards only after a **cold explain fails**.  
+7. **Weekly required:** work materialization five-liner logged in `STATUS.md`.  
+8. **Weekly required mileage:** one Snowflake rewrite of a strong drill.  
+9. **Freeze** new `STUDY_*` files and buy-list expansion until freshness is strong and one Phase 2 proof exists.
 
 ### Weekly blocks (~10h)
 
 | Block | Hours | What |
 |-------|------:|------|
 | A · Dell proof + grade | 1.5–2 | STATUS path: later-day freshness, then Phase 2 |
-| B · Phone retrieval | 1–1.5 | Due misses + spaced returns; ask for a diagram after a graph miss |
-| C · SQL mileage | 2.5–3 | Rewrite a strong drill in Snowflake dialect; or new drill; EXPLAIN once/week |
+| B · Phone retrieval | 1–1.5 | Open misses first; then SQL/dbt-biased spaced returns |
+| C · SQL mileage | 2.5–3 | **Required weekly:** Snowflake rewrite of a strong drill; else new drill / EXPLAIN |
 | D · dbt depth | 1.5–2 | After freshness strong: intermediate → incremental → macro → CI |
-| E · Architecture literacy | 1.5–2 | Week 1: F1 stack map **and** MMA grain start; then warehouse/lake/mart + FDE storage |
-| F · Work transfer | 0.5–1 | Five lines on one **work** materialization: grain, keys, staging-vs-mart, fail mode, test |
+| E · Architecture literacy | 1.5–2 | Week 1: F1 stack map **and** MMA grain start; then warehouse/lake/mart (no new STUDY files) |
+| F · Work transfer | 0.5–1 | **Required weekly:** five lines on one work materialization → `STATUS.md` |
 
 ### Example calendar (Mon start — swap freely)
 
@@ -173,7 +176,7 @@ Bank growth stays tight (`sql/quiz/BOT.md`): missing concepts and contrast cards
 | Sat | 2h | **E** Mixed Model Arts grain / identity / time on `fct_race_results` (same week as the F1 map) |
 | Sun | 1h | **C** light SQL or cold grain narration without opening answers |
 
-If a week is only 6–8h, cut **E** first, then Saturday depth — never cut **A** or open phone misses.
+If a week is only 6–8h, cut **E** first, then Saturday depth — never cut **A**, **F**, the weekly Snowflake rewrite, or open phone misses.
 
 ### 4-week arc (capability, not calendar promises)
 
@@ -295,3 +298,4 @@ rebase (replay as new commits, working moves):
 
 - **2026-12-01:** Architecture literacy approved as a thin parallel track. Phone bank does **not** get a modeling syllabus dump. Mixed Model Arts grain chapters unlock now (dbt grain test already strong). Visuals approved for graph-shaped quiz repairs. Full curriculum binge still rejected; this file is the map.
 - **2026-12-01 (answers):** 10h includes Dell + phone. Work stance = model-owner judgments on materializations he already builds. Start with **both** F1 stack map and MMA grain in week 1. Architecture quiz cards only after a cold explain fails.
+- **2026-12-01 (plan tighten):** Freshness cold before more map. Weekly required: work five-liner + Snowflake rewrite. Phone SQL/dbt bias after rebase open miss clears. Freeze new STUDY/buy-list until freshness strong + one Phase 2 proof.

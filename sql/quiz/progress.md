@@ -4,7 +4,7 @@ Author practice notes. The project and stack are in [README.md](../../README.md)
 
 updated: 2026-12-01
 
-Shared file. Phone rewrites Ask next and phone-pass lines after each grade so the next quiz knows what is done. Dell rewrites Where he is for intensive work: shaky patterns, reinforcement targets, next proof, and new bank priorities. Phone passes do not move the skill log in `STATUS.md`.
+Shared file. Phone rewrites Ask next and phone-pass lines after each grade so the next quiz knows what is done. Dell rewrites Where he is for intensive work: shaky patterns, reinforcement targets, next proof, and new bank priorities. Phone passes do not move the skill log in `STATUS.md`. After `rebase-replays-your-commits` is no longer an open miss, when rewriting Ask next prefer due SQL/window/dbt cards ahead of git/worktree spaced returns (open misses still first).
 
 Spacing ladder (2026-11-16): same-day pass after a miss does not clear → `needs-cold` (~2–3 days) → later-day cold pass → week return (~7 days) → second later-day cold → Cleared (voluntary rep). Interleave families. Prefer 2–3 cards per sit. Teach after a final miss only if he asks.
 

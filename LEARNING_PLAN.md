@@ -163,6 +163,8 @@ Honest critique of the plan you’re standing on — including ways *I* can fail
 
 **Decision (2026-11-08):** Git intuition and the agent loop are a work lane beside the grain test, not a replacement for it. The loop is one worktree, one branch, one agent, and he accepts or rejects the diff. herdr is out of the plan as of 2026-11-17. Worktrees stay. When he says he is wrapping up, committing, or pushing, stop before the command. He says which branch the commit is on, the exact push command, what that command updates on GitHub, and the `gh pr create` command that opens the pull request from that branch into `main`. Then one question that ties the step to a worktree: a second folder would be on its own branch, and a push from that folder still names the branch. If the command is `git push origin main` while the commit is on `working`, he does not run it. He says the correction first. A phone pass on a worktree question does not move the skill log. On 2026-11-08 the phone bank also gained cards for "checked out" versus pull, plus a branch as a label on a commit, staging, fetch versus pull, a merge commit's two parents, a conflict that stays unfinished until committed, and rebase as replaying this branch's unique commits. Reset, stash, and cherry-pick stay off the bank. On 2026-11-09 he learned a branch is not a folder. The phone bank asks that, plus `origin` as GitHub, pulling `main` into `working`, a worktree as the second folder, uncommitted work surviving there, and pushing `feature` to `main` without landing on `working` first.
 
+**Decision (2026-12-01, plan tighten):** Execution over more map. (1) Clear **source freshness** cold before any new plan/architecture file work or library expansion. Then run Phase 2 as written: intermediate → incremental `fct_race_results` → one macro in three models → CI. (2) **Weekly required:** one work materialization five-liner (grain, keys, staging-vs-mart, fail mode, test that would catch it) logged in `STATUS.md` — same seriousness as a Dell proof for the model-owner goal. (3) **Weekly required mileage:** one Snowflake-dialect rewrite of a strong drill (does not move the skill log). (4) Phone: open misses first; while `rebase-replays-your-commits` is an open miss it stays due. After that open miss is gone, when choosing among spaced returns prefer SQL/window/dbt cards over git/worktree unless he asks for git or the night's Dell miss was git. (5) Freeze new `STUDY_*` files and buy-list expansion until freshness is strong and one Phase 2 proof exists. MMA grain reading stays allowed inside the ≤2h architecture slot.
+
 **Decision (2026-12-01, phone grade scope):** Grade only what the card text asked. Follow-ups that go beyond the card are teach-once after a pass — they do not turn a complete first answer into `repaired`. `pass requires` in `sql/quiz/key.md` must match the card. See `sql/quiz/BOT.md`.
 
 **Decision (2026-12-01):** Architecture literacy is a thin parallel track in [`STUDY_ARCHITECTURE.md`](STUDY_ARCHITECTURE.md), not a replacement gym. The ~10h/week budget **includes** Dell + phone; architecture ≤2h inside that. Warehouse vs lake vs mart vs lakehouse, Snowflake as warehouse-first, and Reis Mixed Model Arts grain chapters ride beside the proof. Week 1 does **both** an F1 stack map and MMA grain chapters. Work transfer: he mostly queries Snowflake but already materializes transforms — practice model-owner judgments (grain, keys, staging-vs-mart, fail mode, test) on those. Do **not** dump modeling camps into the phone bank. Architecture cards enter `card.md` only after a cold explain fails (or an explicit ask). Visual ASCII graphs are allowed in quiz `correction` / teach-once for rebase, merge, and other graph-shaped cards. The 2026-11-17 caps below still win when hours are short.
@@ -175,6 +177,7 @@ Honest critique of the plan you’re standing on — including ways *I* can fail
 4. Git steps before a push stay. The mandatory end-of-night worktree question does not. Ask it only when the night's miss was git.
 5. Every SQL grade names the Snowflake difference, or "none." Every Dell session ends with one sentence on where the same check shows up in his work data.
 6. The STATUS path line states the next proof, what is shaky, and what stays parked. History stays in the grade trail.
+7. Once per week: work materialization five-liner in `STATUS.md`, and one Snowflake rewrite of a strong drill (mileage).
 
 **Decision (2026-11-17, phone and Dell):** The two tracks stay separate. A phone pass does not move the skill log, and a phone miss does not replace a shaky Dell proof unless the miss is that pattern. When nothing is shaky, a phone miss on a strong pattern is the next Dell proof: he states it cold before any new concept. A Dell miss becomes a phone card only when he could not say the idea. Schedule it `needs-cold`, 2–3 days out. Do not put it in Due now the night it was learned. No card the same night he states it correctly.
 
@@ -196,15 +199,15 @@ He is on Patreon Tier 2 as of 2026-11-17: $5 a month, 30,000 calls shared by the
 
 **What he still does himself:** on a screen, write the SQL cold. The skill log is the list, not all of SQL. At work, AI may type the query; he states the grain, the constraints, and the check, then rejects a wrong join, a dead `GROUP BY`, or a missing column. Hand-writing algorithms, forecasts, or extractors is not the bar. Knowing which approach applies, and what breaks it, is the bar. Python, stats, DSA, a semantic layer, and the sports product stay behind that. Docker and AWS stay a lens for reading his specialist’s pipeline, not a second course.
 
-For the next **2–4 weeks**, success is only:
+**Near-term success (updated 2026-12-01):** Phase 1 SQL patterns and the dbt grain / relationship / singular tests are largely **strong**. The live lane is:
 
-1. Cold multi-table SQL on the marts you have: qualifying joined to race results on `result_key`, standings points versus the sum of race points, constructor points (drill 010 is the first of these).  
-2. One dbt test that would fail on a bad grain (`dim_constructor` or `fct_qualifying_results`).  
-3. One delayed cold redo of a prior drill, with Snowflake dialect called out in the grade.  
-4. Weekly cold check logged in `STATUS.md`.  
-5. AI work limited to skills A–F inside those sessions. No Phase 4 build. No new sport. No pit stops or laps until this lane is boring.
+1. Later-day **source freshness** cold → strong.  
+2. Phase 2 queue, one proof a night: intermediate → incremental `fct_race_results` → macro in three models → CI.  
+3. Weekly: work materialization five-liner + Snowflake rewrite of one strong drill.  
+4. AI work limited to skills A–F inside those sessions. No Phase 4 build. No new sport. No pit stops or laps until Phase 2 is boring.  
+5. No new `STUDY_*` / buy-list expansion until (1) and one item of (2) exist.
 
-After that lane is boring: Phase 2 dbt depth → Phase 4 AI infrastructure → Phase 4b content leverage.
+After Phase 2 is boring: Phase 4 AI infrastructure → Phase 4b content leverage.
 ---
 
 ## Training partner protocol (near-term + long-term)
@@ -589,15 +592,16 @@ Protect SQL + dbt as first-class **in the near-term lane**; systems / AI craft /
 
 **Current warehouse add:** qualifying (`staging.stg_qualifying`, `marts.fct_qualifying_results`), driver standings (`staging.stg_standings`, `marts.fct_driver_standings`, 268 rows), and constructors (`staging.stg_constructors`, `marts.dim_constructor`, 20 rows). Drill 010 (2024 constructor race points) is in [pull request #11](https://github.com/dmhigdon8/f1-data-engineering/pull/11). Tests for the new models are still deferred. Pit stops, lap times, and a new sport stay parked.
 
-**Near-term lane (2026-10-28):** more technical screens, so SQL stays first. dbt’s next proof is one grain test, not another table. AI practice is skills A–F inside those sessions (frame, attempt, grade, restate). Phase 4 projects wait until that dbt proof exists.
+**Near-term lane (2026-12-01):** clear freshness, then Phase 2. Weekly: work five-liner + Snowflake rewrite. AI = skills A–F only. No Phase 4 / new sport / new STUDY files until freshness strong + one Phase 2 proof.
 
 1. ~~Drills 001–009 and the singular duplicate-driver-race test~~ — done.  
-2. ~~Drill 010, constructor points join~~ — written; grade was a pass with style nits (`inner join`, named `GROUP BY` / `ORDER BY`).  
-3. ~~**Chief pass**~~ — done 2026-11-11. He stated the check, the agent wrote `024` on `agent-check`, and he merged it into `working` (`fa70085`, 6 rows). A lookup of one expected row counts as a spot-check. Do not build pit stops for that practice. Window tricks stay on the phone bank and do not add a Dell proof.  
-4. **Next dbt proof:** a later-day source freshness check. He may open `_sources.yml`. He says what `loaded_at_field` and `warn_after` compare, and what the newest `fetched_at` will do. On 2026-11-17 `raw.jolpica_payloads` warned at 1 day because the newest load is 2026-09-19. That pass was coached and stays shaky. `singular-test-select-is-the-failure-report` and `yaml-indent-is-the-tree` are on the phone bank as needs-cold, not due the night they were written. Do not build pit stops for that practice.  
-5. When starting learning chats: link **How learning works here** (or say “teach mode”).
-6. Book map for this shelf: [`LEARNING_LIBRARY.md`](LEARNING_LIBRARY.md). Architecture / Snowflake / modeling literacy: [`STUDY_ARCHITECTURE.md`](STUDY_ARCHITECTURE.md) (≤2h/week). Mixed Model Arts grain chapters are unlocked. The one book to buy for the SQL lane is Practical SQL, 2nd edition.
-7. Phone retrieval: [`sql/quiz/BOT.md`](sql/quiz/BOT.md). He opens the Cursor app and asks for a quiz. The agent reads [`sql/quiz/progress.md`](sql/quiz/progress.md), picks a due card (miss, needs-cold, spaced return, or unfinished), and prefers 2–3 interleaved cards per sit. Same-day pass after a miss does not clear. Reps are allowed. The reply is appended to `sql/quiz/log.md`. Read that log at the start of a Dell session, and update `progress.md` before the session ends. It does not change the skill log. See the 2026-11-16 decision.
-8. **Git wrap-up:** when he says he is committing or pushing, he explains the steps first. See the 2026-11-08 decision. The cold `dim_constructor` test stays the next warehouse proof.
+2. ~~Drill 010, constructor points join~~ — done.  
+3. ~~**Chief pass** / agent loop~~ — done 2026-11-11.  
+4. ~~dbt grain / relationship / singular~~ — strong.  
+5. **Next Dell proof:** later-day source freshness. YAML may be open. Say what `loaded_at_field` and `warn_after` compare, and what the newest `fetched_at` will do. Then Phase 2: intermediate → incremental → macro → CI.  
+6. **Weekly required:** work materialization five-liner + Snowflake rewrite of one strong drill — log both in `STATUS.md`.  
+7. Book / architecture: [`LEARNING_LIBRARY.md`](LEARNING_LIBRARY.md), [`STUDY_ARCHITECTURE.md`](STUDY_ARCHITECTURE.md) (≤2h; MMA grain OK; freeze new STUDY/buy-list).  
+8. Phone: [`sql/quiz/BOT.md`](sql/quiz/BOT.md). Open misses first (`rebase` still open); after that miss clears, bias spaced returns to SQL/dbt. Grade only what the card asked.  
+9. **Git wrap-up:** explain push / PR before running. See the 2026-11-08 decision.
 
 You’re on the **Dell XPS (Ubuntu)**. Prefer that machine for learning sessions; Mac remains the backup.

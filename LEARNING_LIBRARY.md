@@ -10,7 +10,7 @@ Use this with `LEARNING_PLAN.md` and the skill log in `STATUS.md`. The plan orde
 
 The shelf is large. The current work is SQL and dbt on this warehouse. Linear algebra, deep learning, and LLM handbooks are later shelves.
 
-**This month:** SQL/dbt gym first. Architecture literacy is a thin parallel track in [`STUDY_ARCHITECTURE.md`](STUDY_ARCHITECTURE.md) (≤2h/week until freshness is strong). Do not start a binge reading program.
+**This month:** SQL/dbt gym first. Architecture literacy is a thin parallel track in [`STUDY_ARCHITECTURE.md`](STUDY_ARCHITECTURE.md) (≤2h/week until freshness is strong). Do not start a binge reading program. **Freeze** new buy-list rows and new `STUDY_*` files until source freshness is strong and one Phase 2 proof exists (2026-12-01 plan tighten).
 
 **The one book to buy now:** Anthony DeBarros, *Practical SQL*, 2nd edition (No Starch, 2022). Postgres. Read it only after the next coached islands rep, and only chapters 7 (joins), 9 (grouping), and 13 (subqueries and window functions). Redo each idea against `marts.fct_race_results`, not as a second project.
 
