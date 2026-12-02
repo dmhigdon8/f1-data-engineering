@@ -10,11 +10,11 @@ Use this with `LEARNING_PLAN.md` and the skill log in `STATUS.md`. The plan orde
 
 The shelf is large. The current work is SQL and dbt on this warehouse. Linear algebra, deep learning, and LLM handbooks are later shelves.
 
-**This month:** SQL on the warehouse. Do not start a reading program.
+**This month:** SQL/dbt gym first. Architecture literacy is a thin parallel track in [`STUDY_ARCHITECTURE.md`](STUDY_ARCHITECTURE.md) (≤2h/week until freshness is strong). Do not start a binge reading program.
 
 **The one book to buy now:** Anthony DeBarros, *Practical SQL*, 2nd edition (No Starch, 2022). Postgres. Read it only after the next coached islands rep, and only chapters 7 (joins), 9 (grouping), and 13 (subqueries and window functions). Redo each idea against `marts.fct_race_results`, not as a second project.
 
-**When the dbt grain test starts:** read the grain chapters of Joe Reis, *Mixed Model Arts* (already owned). Buy Rui Machado and Hélder Russa, *Analytics Engineering with SQL and dbt* (O'Reilly, 2023). Do not also buy Kimball in the same month.
+**Now (dbt grain test is strong):** read the grain / identity / time chapters of Joe Reis, *Mixed Model Arts* (already owned). Map each idea to `marts.fct_race_results`. When Phase 2 deepens, buy Rui Machado and Hélder Russa, *Analytics Engineering with SQL and dbt* (O'Reilly, 2023). Do not also buy Kimball in the same month.
 
 **Do not buy** another LLM build book, another linear algebra book, or a betting book. Those shelves are already full.
 
@@ -37,7 +37,7 @@ The shelf is large. The current work is SQL and dbt on this warehouse. Linear al
 
 | Book | What it actually covers | Use |
 |------|-------------------------|-----|
-| *Mixed Model Arts*, Joe Reis (2026) | Grain, identifiers, time, and modeling across relational, analytics, and AI shapes. Exercises at the end of chapters. Foreword by Bill Inmon. | **Read the grain chapters when the dbt test starts.** Those chapters match the modeling work on this warehouse. |
+| *Mixed Model Arts*, Joe Reis (2026) | Grain, identifiers, time, and modeling across relational, analytics, and AI shapes. Exercises at the end of chapters. Foreword by Bill Inmon. | **Read the grain / identity / time chapters now.** dbt grain test is strong. Pair with [`STUDY_ARCHITECTURE.md`](STUDY_ARCHITECTURE.md). Park document/graph/feature/vector depth until Phase 4. |
 | *Essential Infrastructure as Code*, Rosemary Wang (2022) | IaC as a practice: environments, modules, testing infra changes. | After dbt CI exists. Not the test itself. |
 | *Modern Data Architectures with Python*, Brian Lipp (2023) | Python pipelines, warehouses, and lakes. | Phase 3 ingestion, after SQL and dbt are boring. |
 | *Hands-On APIs for AI and Data Science*, Ryan Day (2025) | Building and calling APIs with FastAPI. | When a model has to leave the warehouse. Not the SQL screen. |
@@ -121,7 +121,8 @@ The plan keeps betting and a new sport behind SQL and dbt. Owning these is not a
 | Now, read after the next coached islands rep | *Practical SQL*, 2nd ed., Anthony DeBarros | The missing SQL book. Postgres. Chapters 7, 9, and 13 match joins, grouping, and windows. |
 | When the dbt grain test starts | *Analytics Engineering with SQL and dbt*, Rui Machado and Hélder Russa | He has no dbt book. Pair it with the grain chapters of *Mixed Model Arts*, which he already owns. |
 | Only if screens keep failing on "what is wrong with this query" | *SQL Antipatterns*, Bill Karwin | Style and structure, which is the grading bar. Not the first buy. |
-| Do not buy yet | Kimball, *The Data Warehouse Toolkit*; Kleppmann, *Designing Data-Intensive Applications*; Reis and Housley, *Fundamentals of Data Engineering* | Right books, wrong month. *Mixed Model Arts* covers grain sooner. |
+| After MMA grain chapters, if warehouse/lake/Snowflake still foggy | Reis and Housley, *Fundamentals of Data Engineering* | Lifecycle + storage chapters only at first. See [`STUDY_ARCHITECTURE.md`](STUDY_ARCHITECTURE.md). |
+| Do not buy yet | Kimball, *The Data Warehouse Toolkit*; Kleppmann, *Designing Data-Intensive Applications* | Right books, wrong month. *Mixed Model Arts* + your marts cover the near-term modeling need. |
 | Do not buy | Another LLM handbook, another math textbook, a Snowflake tome, a betting book | The owned AI and math shelves already cover those. Snowflake dialect notes are smaller than the islands gap. |
 
 ## Duplicates on the list
