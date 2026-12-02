@@ -35,7 +35,7 @@ If the miss is confusing two ideas the bank already covers separately (fetch vs 
 
 Add a new proof or lane only when he cannot do the current one without it. Python, stats, DSA, a semantic layer, the sports product, pit stops, a new sport, reset, stash, and cherry-pick stay parked unless he asks for that lane. herdr is out of the plan. Do not bring it back. Worktrees stay in the agent loop: one folder, one branch, he accepts or rejects the diff.
 
-Do not mark a skill strong. A phone pass does not move the skill log. A same-day phone pass after a miss does not clear the spacing ladder in `progress.md`. Do not invent a quiz question outside `card.md` during a phone quiz. This skill is the Dell step that writes cards.
+Do not mark a skill strong. A phone pass does not move the skill log. A same-day phone pass after a miss does not clear the spacing ladder in `progress.md`. Do not invent a quiz question outside `card.md` during a phone quiz. This skill is the Dell step that writes cards. When writing or editing a key, `pass requires` must match what that card asks; extra ideas go under teach-once, not the first-answer rubric (2026-12-01 phone grade scope).
 
 Check the repo before looking outside it. Search the web only when the missing concept is not already defined in the plan, the quiz key, or the code he uses. Do not survey a course.
 
