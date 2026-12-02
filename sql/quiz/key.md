@@ -159,6 +159,13 @@ repair:
 
 correction: A merge commit joins two lines and sits on the branch that was checked out. `git merge origin/main` while on `working` updates `working`. GitHub `main` moves when the pull request is merged.
 
+```text
+  origin/main:  A---B---C
+                     \
+  working:            D---E---M
+                              ^ M has two parents: E and C
+```
+
 ## conflict-stops-until-you-commit
 
 pass requires:
@@ -180,8 +187,29 @@ pass requires:
 repair:
 - If he says rebase and merge leave the same commits in place: ask `Do the replayed commits keep their old ids, or are they new commits?`
 - If he says rebase deletes `main`: ask `Which branch's unique commits get replayed on top of the other?`
+- If he names replay but omits that the commits are new or that the working label moves: ask `After the rebase, does working still point at the old D and E, or at new copies on top of main?`
 
 correction: Rebase copies this branch's unique commits onto the tip of the other branch as new commits, then points this branch at them. Merge adds one commit with two parents and leaves the old commits in place. Rebase of commits already on GitHub `main` rewrites history other people have.
+
+```text
+before (working has D,E that main lacks):
+
+  main:     A---B---C
+                 \
+  working:        D---E
+
+after rebase onto main (new commits; working label moves):
+
+  main:     A---B---C
+                     \
+  working:            D'---E'
+
+after merge instead (old D,E stay; one two-parent commit):
+
+  main:     A---B---C
+                 \   \
+  working:        D---E---M
+```
 
 ## accept-merges-the-worktree-branch
 
