@@ -261,15 +261,17 @@ correction: `git pull origin main` while the folder is filled from `working` mer
 
 ## worktree-is-a-second-folder
 
-pass requires:
-- `feature` is a new label that starts on the same commit as `working`. It is its own branch after that.
-- The new thing on disk is a second folder, filled with that commit's files. The history is shared.
+pass requires (card asks: is feature a branch of working, and what is new on disk):
+- He does not treat `feature` as a lasting child that keeps tracking `working`. "Started from / branched off `working`" is fine when he also has the second folder. "Branch of `working`" that keeps copying it is not.
+- The new thing on disk is a second folder (its own directory) with that commit's files.
 
 repair:
-- If he says `feature` is a branch of `working` that keeps copying it: ask `After you commit in the feature folder, does the working label move?`
+- If he says `feature` keeps copying or staying tied to `working` as a child branch with no second folder: ask `What new thing does git worktree add put on disk?`
 - If he says only a new branch is created and the project folder switches: ask `What does git worktree add create that git checkout -b does not?`
 
-correction: A worktree is the second folder. The new branch is a new label on the commit you started from. A later commit moves only the label written into the folder where you committed.
+teach-once (not required for pass): A later commit moves only the label written into the folder where you committed; `working` does not move when you commit in the feature folder.
+
+correction: A worktree is the second folder. The new branch starts from the commit you were on. It is not a folder-less child of `working` that keeps mirroring it.
 
 ## worktree-keeps-uncommitted-work
 
@@ -285,15 +287,17 @@ correction: Switching branches rewrites the one folder, so uncommitted work has 
 
 ## feature-reaches-main-without-working
 
-pass requires:
+pass requires (card asks: working first?, which push publishes):
 - He does not commit the change to `working` first. The commit in the feature folder is already on `feature`.
-- `git push origin feature` publishes it. A pull request from `feature` into `main`, then the merge, updates GitHub `main`.
+- `git push origin feature` publishes that branch to GitHub.
 
 repair:
 - If he says the commit has to land on `working` before it can be pushed: ask `Which branch is written into the f1-feature folder?`
 - If he says `git push origin main` publishes the feature commit: ask `Which branch does that command name?`
 
-correction: Commit in the feature folder, then `git push origin feature`. The pull request from `feature` into `main` is the review. Merging it updates GitHub `main`. `working` is not a stop on the way.
+teach-once (not required for pass): A pull request from `feature` into `main`, then the merge, is what updates GitHub `main`. Do not mark `repaired` for omitting this if the card-asked points were hit.
+
+correction: Commit in the feature folder, then `git push origin feature`. `working` is not a stop on the way.
 
 ## leader-max-needs-over
 

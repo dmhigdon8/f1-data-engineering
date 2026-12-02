@@ -611,3 +611,41 @@ The bot appends one block per answer. A `pass` here does not change the skill lo
 - reason: "different commands; override from repaired — first answer already held fetch=bookmarks, pull=bookmarks+merge"
 - gap: "none"
 - correction: "none"
+
+## 2026-12-01 checkout-does-not-fetch
+- question_id: checkout-does-not-fetch
+- rep: yes
+- verdict: pass
+- answer: "They now reflect your local main"
+- reason: "checkout repoints files to the branch in the command, but you're not pulling from origin"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-01 rebase-replays-your-commits
+- question_id: rebase-replays-your-commits
+- rep: yes
+- verdict: miss
+- answer: "Rebasing onto main adds the working commits to main; rebase sets history to reflect main, merge keeps two histories"
+- reason: "repair: Working moved to main"
+- gap: "replay as new commits on top of main; working label moves to those copies; merge keeps old commits with one two-parent commit"
+- correction: "Rebase copies this branch's unique commits onto the tip of the other branch as new commits, then points this branch at them. Merge adds one commit with two parents and leaves the old commits in place."
+
+## 2026-12-01 feature-reaches-main-without-working
+- question_id: feature-reaches-main-without-working
+- rep: yes
+- verdict: pass
+- answer: "Don't go to working first; git push origin feature"
+- reason: "feature is its own branch; can push to origin directly from that branch"
+- gap: "none"
+- correction: "none"
+- note: "override from repaired — card asked working-first and which push; first answer held both"
+
+## 2026-12-01 worktree-is-a-second-folder
+- question_id: worktree-is-a-second-folder
+- rep: no
+- verdict: pass
+- answer: "Yes, branched off of working; also its own file directory"
+- reason: "branched off working; own file directory"
+- gap: "none"
+- correction: "none"
+- note: "override from repaired — card asked branch-of-working and what is on disk; first answer held both; follow-up was beyond the card"
