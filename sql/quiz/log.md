@@ -649,3 +649,31 @@ The bot appends one block per answer. A `pass` here does not change the skill lo
 - gap: "none"
 - correction: "none"
 - note: "override from repaired — card asked branch-of-working and what is on disk; first answer held both; follow-up was beyond the card"
+
+## 2026-12-02 rebase-replays-your-commits
+- question_id: rebase-replays-your-commits
+- rep: no
+- verdict: repaired
+- answer: "moves the label to main and puts the commits on top of main; one history rather than two"
+- reason: "repair: at new copies on top of main"
+- gap: "first said label moves to main"
+- correction: "none"
+- note: "override from miss — repair hit new copies; one history vs two was his merge contrast; repair did not ask old commits / two parents"
+
+## 2026-12-02 singular-test-select-is-the-failure-report
+- question_id: singular-test-select-is-the-failure-report
+- rep: no
+- verdict: pass
+- answer: "prints the record where points < 0; result_key is a hash, not human readable"
+- reason: "season, round, and driver tell you exactly where the unexpected result is"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-02 rank-takes-no-argument
+- question_id: rank-takes-no-argument
+- rep: no
+- verdict: pass
+- answer: "rank doesn’t take an argument; rank() over (order by sum(points) desc)"
+- reason: "ordering lives in the window"
+- gap: "none"
+- correction: "none"
