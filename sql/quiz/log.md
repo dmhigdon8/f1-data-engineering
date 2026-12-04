@@ -677,3 +677,75 @@ The bot appends one block per answer. A `pass` here does not change the skill lo
 - reason: "ordering lives in the window"
 - gap: "none"
 - correction: "none"
+
+## 2026-12-03 island-filter
+- question_id: island-filter
+- rep: no
+- verdict: pass
+- answer: "first and last always the same round"
+- reason: "filter left only the streak-start round before min/max"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-03 missing-column
+- question_id: missing-column
+- rep: no
+- verdict: pass
+- answer: "No"
+- reason: "return what was asked for, not just the right shape"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-03 leader-max-needs-over
+- question_id: leader-max-needs-over
+- rep: no
+- verdict: repaired
+- answer: "max only sees that driver's points; fix with window — first wrote max(sum(points) over ())"
+- reason: "repair: max(sum(points)) over ()"
+- gap: "put over () on the sum, not the max"
+- correction: "none"
+
+## 2026-12-03 yaml-indent-is-the-tree
+- question_id: yaml-indent-is-the-tree
+- rep: no
+- verdict: pass
+- answer: "property of columns (child of indent); table property = beside columns, not under"
+- reason: "indent sets the parent"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-03 accept-merges-the-worktree-branch
+- question_id: accept-merges-the-worktree-branch
+- rep: no
+- verdict: miss
+- answer: "don't know / how to commit to another branch"
+- reason: "repair: git pull agent-check while on working"
+- gap: "said pull; need merge agent-check onto working; hand copy skips the branch"
+- correction: "Accepting keeps the commit on agent-check; git merge agent-check in the working folder brings it onto working. A hand copy never puts the commit on a branch."
+
+## 2026-12-03 accept-merges-the-worktree-branch
+- question_id: accept-merges-the-worktree-branch
+- rep: yes
+- verdict: repaired
+- answer: "git merge agent-check"
+- reason: "that's the command; repair: hand copy skips the history"
+- gap: "first answer omitted hand-copy skip"
+- correction: "none"
+
+## 2026-12-03 pull-brings-commits-not-untouched-files
+- question_id: pull-brings-commits-not-untouched-files
+- rep: no
+- verdict: pass
+- answer: "pull brings latest commit from origin; same lines → Git stops, won't choose"
+- reason: "not a silent overwrite of your edits"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-03 fetch-updates-the-remote-bookmark
+- question_id: fetch-updates-the-remote-bookmark
+- rep: no
+- verdict: miss
+- answer: "fetch updates files from origin; no change to origin/working"
+- reason: "repair: pull merges into the checked-out branch"
+- gap: "thought fetch rewrites files; missed that fetch moves the origin/working bookmark"
+- correction: "Fetch downloads commits and moves the laptop's origin/* bookmarks. Folder files stay on the checked-out branch. Pull is fetch plus that merge."
