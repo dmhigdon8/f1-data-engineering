@@ -749,3 +749,39 @@ The bot appends one block per answer. A `pass` here does not change the skill lo
 - reason: "repair: pull merges into the checked-out branch"
 - gap: "thought fetch rewrites files; missed that fetch moves the origin/working bookmark"
 - correction: "Fetch downloads commits and moves the laptop's origin/* bookmarks. Folder files stay on the checked-out branch. Pull is fetch plus that merge."
+
+## 2026-12-04 fetch-updates-the-remote-bookmark
+- question_id: fetch-updates-the-remote-bookmark
+- rep: no
+- verdict: pass
+- answer: "origin/working bookmarks updated; commit not merged into local files"
+- reason: "fetch doesn't merge or pull"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-04 feature-reaches-main-without-working
+- question_id: feature-reaches-main-without-working
+- rep: no
+- verdict: pass
+- answer: "Don't commit to working first. git push origin feature"
+- reason: "feature is its own branch with its own directory; can go straight to origin"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-04 checkout-does-not-fetch
+- question_id: checkout-does-not-fetch
+- rep: no
+- verdict: pass
+- answer: "local main"
+- reason: "not fetching or pulling from origin; switching files to local main"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-04 origin-is-the-github-remote
+- question_id: origin-is-the-github-remote
+- rep: no
+- verdict: pass
+- answer: "origin is GitHub; pull updates local working"
+- reason: "pull from GitHub updates local files to that latest commit"
+- gap: "none"
+- correction: "none"
