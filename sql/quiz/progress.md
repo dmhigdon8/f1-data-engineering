@@ -20,9 +20,8 @@ Skip an id that today's log already marks `pass` or `repaired`, unless he asked 
 
 ### Due now
 
-1. `checkout-vs-pull` — week return `due: 2026-11-30`. Later-day cold pass; override.
-2. `worktree-push-names-its-branch` — unfinished.
-3. `worktree-one-branch-one-checkout` — unfinished.
+1. `worktree-push-names-its-branch` — unfinished.
+2. `worktree-one-branch-one-checkout` — unfinished.
 
 ### Needs cold / spaced returns
 
@@ -34,7 +33,6 @@ Skip an id that today's log already marks `pass` or `repaired`, unless he asked 
 12. `feature-reaches-main-without-working` — week return `due: 2026-12-11`. Later-day cold pass; no working stop; push feature.
 13. `fetch-updates-the-remote-bookmark` — week return `due: 2026-12-11`. Later-day cold pass after open miss; bookmarks move, folder stays put.
 14. `worktree-commit-stays-in-its-folder` — week return `due: 2026-12-08`. First cold pass; original folder unchanged on working; commit on feature.
-16. `worktree-keeps-uncommitted-work` — week return `due: 2026-11-30`. Later-day cold pass.
 
 ### Cleared (voluntary rep only)
 
