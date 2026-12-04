@@ -785,3 +785,66 @@ The bot appends one block per answer. A `pass` here does not change the skill lo
 - reason: "pull from GitHub updates local files to that latest commit"
 - gap: "none"
 - correction: "none"
+
+## 2026-12-04 merge-joins-with-two-parents
+- question_id: merge-joins-with-two-parents
+- rep: no
+- verdict: pass
+- answer: "combines local working with origin/main; GitHub main doesn't move"
+- reason: "merging locally; GitHub main moves when you merge on GitHub"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-04 checkout-is-the-branch-this-folder-shows
+- question_id: checkout-is-the-branch-this-folder-shows
+- rep: no
+- verdict: pass
+- answer: "working has the commit locally only; checked out = which branch this folder shows"
+- reason: "not pushed or merged on GitHub; checked out is the version/branch you're working in"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-04 branch-is-a-label-on-a-commit
+- question_id: branch-is-a-label-on-a-commit
+- rep: no
+- verdict: pass
+- answer: "working points at the new commit; feature stays on the old one"
+- reason: "they are separate branches"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-04 commit-records-what-was-staged
+- question_id: commit-records-what-was-staged
+- rep: no
+- verdict: pass
+- answer: "commit with nothing staged records nothing; -A stages all updates, add STATUS.md only that file"
+- reason: "I explained it; override from repaired"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-04 pull-follows-the-checked-out-branch
+- question_id: pull-follows-the-checked-out-branch
+- rep: no
+- verdict: pass
+- answer: "looks at working (checked out); folder does not switch to main"
+- reason: "I explained it"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-04 open-pr-follows-the-branch
+- question_id: open-pr-follows-the-branch
+- rep: no
+- verdict: pass
+- answer: "PR updates with new commit; main unchanged until merge"
+- reason: "I explained it"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-04 branch-is-not-a-folder
+- question_id: branch-is-not-a-folder
+- rep: no
+- verdict: pass
+- answer: "no new directory; files stay in f1-data-engineering"
+- reason: "I explained it; override from repaired"
+- gap: "none"
+- correction: "none"
