@@ -848,3 +848,39 @@ The bot appends one block per answer. A `pass` here does not change the skill lo
 - reason: "I explained it; override from repaired"
 - gap: "none"
 - correction: "none"
+
+## 2026-12-04 pull-main-merges-into-working
+- question_id: pull-main-merges-into-working
+- rep: no
+- verdict: pass
+- answer: "local features.py stays; local dimensions.py updates from main; GitHub main unchanged"
+- reason: "I explained it"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-04 checkout-vs-pull
+- question_id: checkout-vs-pull
+- rep: no
+- verdict: pass
+- answer: "checkout main switches local files to local main; pull stays on current branch"
+- reason: "I explained it; override from repaired"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-04 conflict-stops-until-you-commit
+- question_id: conflict-stops-until-you-commit
+- rep: no
+- verdict: pass
+- answer: "same-line conflict between local and origin file; resolve before merge can finish"
+- reason: "I explained it"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-04 worktree-keeps-uncommitted-work
+- question_id: worktree-keeps-uncommitted-work
+- rep: no
+- verdict: pass
+- answer: "in one folder you commit/stash/abandon before switch; with worktree edits stay in branch1 folder while branch2 has its own folder"
+- reason: "I explained it"
+- gap: "none"
+- correction: "none"
