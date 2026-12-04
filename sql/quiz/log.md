@@ -884,3 +884,21 @@ The bot appends one block per answer. A `pass` here does not change the skill lo
 - reason: "I explained it"
 - gap: "none"
 - correction: "none"
+
+## 2026-12-04 worktree-push-names-its-branch
+- question_id: worktree-push-names-its-branch
+- rep: no
+- verdict: pass
+- answer: "push origin main does not publish feature commit; push origin feature publishes it"
+- reason: "I explained it"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-04 worktree-one-branch-one-checkout
+- question_id: worktree-one-branch-one-checkout
+- rep: no
+- verdict: pass
+- answer: "cannot check out working twice; needs a new branch for the new worktree folder"
+- reason: "I explained it; override from repaired"
+- gap: "none"
+- correction: "none"

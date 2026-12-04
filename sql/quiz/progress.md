@@ -20,8 +20,7 @@ Skip an id that today's log already marks `pass` or `repaired`, unless he asked 
 
 ### Due now
 
-1. `worktree-push-names-its-branch` — unfinished.
-2. `worktree-one-branch-one-checkout` — unfinished.
+1. (none right now)
 
 ### Needs cold / spaced returns
 
@@ -33,6 +32,8 @@ Skip an id that today's log already marks `pass` or `repaired`, unless he asked 
 12. `feature-reaches-main-without-working` — week return `due: 2026-12-11`. Later-day cold pass; no working stop; push feature.
 13. `fetch-updates-the-remote-bookmark` — week return `due: 2026-12-11`. Later-day cold pass after open miss; bookmarks move, folder stays put.
 14. `worktree-commit-stays-in-its-folder` — week return `due: 2026-12-08`. First cold pass; original folder unchanged on working; commit on feature.
+15. `worktree-push-names-its-branch` — week return `due: 2026-12-11`. First cold pass; push command names branch; `push origin main` does not publish feature commit.
+16. `worktree-one-branch-one-checkout` — week return `due: 2026-12-11`. First cold pass; `working` already checked out blocks second checkout; new folder needs its own branch; override from repaired.
 
 ### Cleared (voluntary rep only)
 
@@ -58,6 +59,7 @@ Skip an id that today's log already marks `pass` or `repaired`, unless he asked 
 20. `checkout-vs-pull` — week-return cold pass 2026-12-04. Checkout switches to local main; pull stays on working; override.
 21. `conflict-stops-until-you-commit` — week-return cold pass 2026-12-04. Same-line conflict stops merge; resolve then commit to finish.
 22. `worktree-keeps-uncommitted-work` — week-return cold pass 2026-12-04. One-folder switch needs stash/commit; worktree leaves branch1 edits in its folder.
+23. `worktree-one-branch-one-checkout` — first cold pass 2026-12-04. `working` is already checked out, so new worktree needs a different branch; override.
 
 ## Reps
 
