@@ -20,11 +20,9 @@ Skip an id that today's log already marks `pass` or `repaired`, unless he asked 
 
 ### Due now
 
-1. `pull-main-merges-into-working` — week return `due: 2026-11-29`. Later-day cold pass; override.
-2. `checkout-vs-pull` — week return `due: 2026-11-30`. Later-day cold pass; override.
-3. `conflict-stops-until-you-commit` — week return `due: 2026-11-30`. Later-day cold pass.
-4. `worktree-push-names-its-branch` — unfinished.
-5. `worktree-one-branch-one-checkout` — unfinished.
+1. `checkout-vs-pull` — week return `due: 2026-11-30`. Later-day cold pass; override.
+2. `worktree-push-names-its-branch` — unfinished.
+3. `worktree-one-branch-one-checkout` — unfinished.
 
 ### Needs cold / spaced returns
 
@@ -58,6 +56,10 @@ Skip an id that today's log already marks `pass` or `repaired`, unless he asked 
 16. `pull-follows-the-checked-out-branch` — week-return cold pass 2026-12-04. Bare pull follows working; does not switch to main.
 17. `open-pr-follows-the-branch` — week-return cold pass 2026-12-04. Open PR picks up new commit; main waits for merge.
 18. `branch-is-not-a-folder` — week-return cold pass 2026-12-04. No new directory; same project folder; override.
+19. `pull-main-merges-into-working` — week-return cold pass 2026-12-04. His `features.py` stays; `dimensions.py` comes from main; GitHub main unchanged.
+20. `checkout-vs-pull` — week-return cold pass 2026-12-04. Checkout switches to local main; pull stays on working; override.
+21. `conflict-stops-until-you-commit` — week-return cold pass 2026-12-04. Same-line conflict stops merge; resolve then commit to finish.
+22. `worktree-keeps-uncommitted-work` — week-return cold pass 2026-12-04. One-folder switch needs stash/commit; worktree leaves branch1 edits in its folder.
 
 ## Reps
 
