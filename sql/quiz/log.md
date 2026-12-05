@@ -902,3 +902,48 @@ The bot appends one block per answer. A `pass` here does not change the skill lo
 - reason: "I explained it; override from repaired"
 - gap: "none"
 - correction: "none"
+
+## 2026-12-05 leader-max-needs-over
+- question_id: leader-max-needs-over
+- rep: no
+- verdict: pass
+- answer: "max only sees that driver's sum; need max(sum(points)) over ()"
+- reason: "plain max after group by is per driver; empty window sees every grouped row"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-05 accept-merges-the-worktree-branch
+- question_id: accept-merges-the-worktree-branch
+- rep: no
+- verdict: miss
+- answer: "git pull remote agent-check; hand copy skips history"
+- reason: "did not know merge; asked for coach"
+- gap: "said pull remote instead of git merge agent-check"
+- correction: "git merge agent-check in the working folder; hand copy never puts the commit on a branch"
+
+## 2026-12-05 accept-merges-the-worktree-branch
+- question_id: accept-merges-the-worktree-branch
+- rep: yes
+- verdict: pass
+- answer: "git merge agent-check; hand copy does not move the commit"
+- reason: "merge brings agent-check onto working; hand copy leaves commit off the branch"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-05 rebase-replays-your-commits
+- question_id: rebase-replays-your-commits
+- rep: no
+- verdict: pass
+- answer: "rebase moves commits, one history; merge moves commits, two histories; new commits on top"
+- reason: "I explained it; override from repaired"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-05 worktree-commit-stays-in-its-folder
+- question_id: worktree-commit-stays-in-its-folder
+- rep: no
+- verdict: pass
+- answer: "original folder unchanged on its branch; feature has the new commit and its own directory"
+- reason: "each worktree folder has its own branch; commit lands on feature"
+- gap: "none"
+- correction: "none"
