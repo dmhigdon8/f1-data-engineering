@@ -149,14 +149,22 @@ correction: Fetch downloads new commits and moves the laptop's `origin/*` bookma
 ## merge-joins-with-two-parents
 
 pass requires:
-- The new commit is on `working`. It has two parents, the `working` line and the `origin/main` line, and that is where the graph joins.
+- The new commit is on `working`. It joins the `working` line and the `origin/main` line (two parents, or the same idea in other words: combines / joins those two commits or lines). That is where the graph joins.
 - GitHub `main` does not move. Merging the pull request is what moves `main`.
 
 repair:
 - If he says the merge switches this folder to `main`: ask `Which branch was checked out when you ran the merge?`
 - If he says GitHub `main` now includes the working commits: ask `Which action on GitHub moves main: the local merge, or merging the pull request?`
+- Do not repair only because he said "combines" instead of "two parents."
 
 correction: A merge commit joins two lines and sits on the branch that was checked out. `git merge origin/main` while on `working` updates `working`. GitHub `main` moves when the pull request is merged.
+
+```text
+  origin/main:  A---B---C
+                     \
+  working:            D---E---M
+                              ^ M has two parents: E and C
+```
 
 ## conflict-stops-until-you-commit
 
@@ -179,8 +187,29 @@ pass requires:
 repair:
 - If he says rebase and merge leave the same commits in place: ask `Do the replayed commits keep their old ids, or are they new commits?`
 - If he says rebase deletes `main`: ask `Which branch's unique commits get replayed on top of the other?`
+- If he names replay but omits that the commits are new or that the working label moves: ask `After the rebase, does working still point at the old D and E, or at new copies on top of main?`
 
 correction: Rebase copies this branch's unique commits onto the tip of the other branch as new commits, then points this branch at them. Merge adds one commit with two parents and leaves the old commits in place. Rebase of commits already on GitHub `main` rewrites history other people have.
+
+```text
+before (working has D,E that main lacks):
+
+  main:     A---B---C
+                 \
+  working:        D---E
+
+after rebase onto main (new commits; working label moves):
+
+  main:     A---B---C
+                     \
+  working:            D'---E'
+
+after merge instead (old D,E stay; one two-parent commit):
+
+  main:     A---B---C
+                 \   \
+  working:        D---E---M
+```
 
 ## accept-merges-the-worktree-branch
 
@@ -232,15 +261,17 @@ correction: `git pull origin main` while the folder is filled from `working` mer
 
 ## worktree-is-a-second-folder
 
-pass requires:
-- `feature` is a new label that starts on the same commit as `working`. It is its own branch after that.
-- The new thing on disk is a second folder, filled with that commit's files. The history is shared.
+pass requires (card asks: is feature a branch of working, and what is new on disk):
+- He does not treat `feature` as a lasting child that keeps tracking `working`. "Started from / branched off `working`" is fine when he also has the second folder. "Branch of `working`" that keeps copying it is not.
+- The new thing on disk is a second folder (its own directory) with that commit's files.
 
 repair:
-- If he says `feature` is a branch of `working` that keeps copying it: ask `After you commit in the feature folder, does the working label move?`
+- If he says `feature` keeps copying or staying tied to `working` as a child branch with no second folder: ask `What new thing does git worktree add put on disk?`
 - If he says only a new branch is created and the project folder switches: ask `What does git worktree add create that git checkout -b does not?`
 
-correction: A worktree is the second folder. The new branch is a new label on the commit you started from. A later commit moves only the label written into the folder where you committed.
+teach-once (not required for pass): A later commit moves only the label written into the folder where you committed; `working` does not move when you commit in the feature folder.
+
+correction: A worktree is the second folder. The new branch starts from the commit you were on. It is not a folder-less child of `working` that keeps mirroring it.
 
 ## worktree-keeps-uncommitted-work
 
@@ -256,15 +287,17 @@ correction: Switching branches rewrites the one folder, so uncommitted work has 
 
 ## feature-reaches-main-without-working
 
-pass requires:
+pass requires (card asks: working first?, which push publishes):
 - He does not commit the change to `working` first. The commit in the feature folder is already on `feature`.
-- `git push origin feature` publishes it. A pull request from `feature` into `main`, then the merge, updates GitHub `main`.
+- `git push origin feature` publishes that branch to GitHub.
 
 repair:
 - If he says the commit has to land on `working` before it can be pushed: ask `Which branch is written into the f1-feature folder?`
 - If he says `git push origin main` publishes the feature commit: ask `Which branch does that command name?`
 
-correction: Commit in the feature folder, then `git push origin feature`. The pull request from `feature` into `main` is the review. Merging it updates GitHub `main`. `working` is not a stop on the way.
+teach-once (not required for pass): A pull request from `feature` into `main`, then the merge, is what updates GitHub `main`. Do not mark `repaired` for omitting this if the card-asked points were hit.
+
+correction: Commit in the feature folder, then `git push origin feature`. `working` is not a stop on the way.
 
 ## leader-max-needs-over
 
