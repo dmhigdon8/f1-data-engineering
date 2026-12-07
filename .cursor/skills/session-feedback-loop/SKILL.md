@@ -17,6 +17,10 @@ Run this when a training session is ending or he names a gap. The grade in the c
 - `LEARNING_PLAN.md` decisions and the parked list
 - `sql/quiz/progress.md`, the headings in `sql/quiz/card.md`, and the latest entries in `sql/quiz/log.md`
 
+## The question is the grade
+
+State every fact that would fail before he answers. A criterion added after the answer cannot fail the attempt. Name extra comments without moving the verdict. The 2026-12-06 decision in `LEARNING_PLAN.md` is the rule.
+
 ## Classify each miss
 
 Use his words from this session. For each struggle, pick one class:
