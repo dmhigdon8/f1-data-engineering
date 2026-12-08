@@ -947,3 +947,57 @@ The bot appends one block per answer. A `pass` here does not change the skill lo
 - reason: "each worktree folder has its own branch; commit lands on feature"
 - gap: "none"
 - correction: "none"
+
+## 2026-12-08 accept-merges-the-worktree-branch
+- question_id: accept-merges-the-worktree-branch
+- rep: no
+- verdict: pass
+- answer: "git merge agent-check; hand copy loses history"
+- reason: "override from repaired; wrong folder context, not the merge idea"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-08 origin-is-the-github-remote
+- question_id: origin-is-the-github-remote
+- rep: no
+- verdict: pass
+- answer: "GitHub is origin/remote; laptop local; pull brings working down from GitHub"
+- reason: "origin is GitHub; git pull origin working updates laptop from GitHub working"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-08 checkout-does-not-fetch
+- question_id: checkout-does-not-fetch
+- rep: no
+- verdict: pass
+- answer: "Local main"
+- reason: "checkout switches local branch files reflect; does not pull or merge from GitHub"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-08 feature-reaches-main-without-working
+- question_id: feature-reaches-main-without-working
+- rep: no
+- verdict: pass
+- answer: "no working first; git push origin feature"
+- reason: "commit already on feature; push publishes feature; PR merge can update GitHub main"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-08 fetch-updates-the-remote-bookmark
+- question_id: fetch-updates-the-remote-bookmark
+- rep: no
+- verdict: pass
+- answer: "bookmarks updated, files unchanged; origin/working reflects latest at fetch"
+- reason: "override from repaired; fetch moves bookmark, folder stays put"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-08 worktree-push-names-its-branch
+- question_id: worktree-push-names-its-branch
+- rep: no
+- verdict: pass
+- answer: "push origin main sends laptop main, not feature; push origin feature publishes feature"
+- reason: "command names the branch; feature needs push origin feature"
+- gap: "none"
+- correction: "none"
