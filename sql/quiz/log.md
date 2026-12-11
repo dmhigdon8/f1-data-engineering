@@ -1001,3 +1001,21 @@ The bot appends one block per answer. A `pass` here does not change the skill lo
 - reason: "command names the branch; feature needs push origin feature"
 - gap: "none"
 - correction: "none"
+
+## 2026-12-11 worktree-one-branch-one-checkout
+- question_id: worktree-one-branch-one-checkout
+- rep: no
+- verdict: pass
+- answer: "A new worktree is created from the working branch; repair: it doesn't because you didn't give it a new name"
+- reason: "override from miss; command fails without a new branch name — working already checked out"
+- gap: "none"
+- correction: "none"
+
+## 2026-12-11 leader-max-needs-over
+- question_id: leader-max-needs-over
+- rep: no
+- verdict: pass
+- answer: "Max only sees the grain by driver_id; needs max(sum(points)) over() - sum(points)"
+- reason: "plain max sees that driver's grain; window over() sees every driver"
+- gap: "none"
+- correction: "none"
