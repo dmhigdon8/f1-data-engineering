@@ -1,15 +1,18 @@
 ---
 name: session-feedback-loop
 description: >-
-  At the end of a training session, review what Daniel struggled with, find
-  underlying concepts missing from the learning plan and phone quiz, and add
-  only those. Use when he says he is wrapping up, closing the session, done
-  for the night, struggling and needs more, or asks what concepts he is missing.
+  Review what Daniel struggled with, find underlying concepts missing from
+  the learning plan and phone quiz, and add only those. Run only when he
+  names session-feedback-loop. Do not run it because he said he is wrapping
+  up, done for the night, or closing the session.
+disable-model-invocation: true
 ---
 
 # Session feedback loop
 
-Run this when a training session is ending or he names a gap. The grade in the chat is not the record. A concept he cannot say is not "more practice of the same card" when the card never taught the idea underneath.
+Run this only after he names `session-feedback-loop`. "Wrapping up," "done for the night," and "close the session" are not the call. If he said those and did not name the skill, tell him to call it, then stop. Do not review, do not edit files, and do not start the git steps.
+
+The grade in the chat is not the record. A concept he cannot say is not "more practice of the same card" when the card never taught the idea underneath.
 
 ## Read first
 
@@ -51,7 +54,7 @@ Tell him, in this order:
 2. The concept underneath, and whether it was already on the plan or just added. Name the file.
 3. What you left off, and why.
 
-If he is also committing or pushing, stop before the command. He says the branch, the exact push command, what GitHub updates, and the `gh pr create` command. Ask a worktree question only when the night's miss was git. `git push origin working` is the push while the commit is on `working`. `git push origin main` from that branch does not get run until he corrects it. Leave a nested worktree folder out of `git add`.
+If he is also committing or pushing, stop before the command. He says the branch, the exact push command, what GitHub updates, and the `gh pr create` command. Ask a worktree question only when the night's miss was git. `git push origin working` is the push while the commit is on `working`. `git push origin main` from that branch does not get run until he corrects it. Leave a nested worktree folder out of `git add`. Do not supply the command first.
 
 ## Example
 
