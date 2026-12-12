@@ -106,7 +106,7 @@ Cover these, skipping any that the attempt already does well:
 
 Still withhold a full rewrite until the critique is done. Offer a tighter version of *his* query when the gap is structural, so the comparison is visible.
 
-**Feedback loop.** A grade that stays in the chat does not coach the next session. After every grade, update the skill log in `STATUS.md` before the session ends: pattern, verdict (`strong`, `shaky`, `untested`), the evidence (drill file), and the one nit if any. Append one dated line to the grade trail and rewrite the path line if the next proof changed. Do not assign a numeric score. The next proof targets the shakiest pattern a screen would actually ask. A syllabus item comes after that, not instead of it. The same nit on two grades in a row is shaky even if both results passed: the next grade treats that nit as a fail until it is gone. A missing `ORDER BY`, a misspelled column name, or any other miss that is attention to detail rather than a concept he cannot rebuild, is named in the grade and does not keep a cold-correct pattern shaky. He set the `ORDER BY` rule on 2026-10-31 and the typo rule on 2026-11-08. The command still has to use the real name, or the database rejects it. A pattern is `strong` only after a correct cold redo on a later day, not after one assisted pass. The question stated before the attempt is the whole grade. Every fact that would fail is in that question. A criterion added after the answer cannot fail the attempt. The 2026-12-06 decision is the rule. Read `sql/quiz/log.md` at session open. A phone `pass` or `repaired` does not move the skill log. At the end of a Dell session, update `sql/quiz/progress.md`: which question to ask next, why, and any new bank item. Reps stay allowed. When he says he is wrapping up, committing, or pushing, follow the 2026-11-08 and 2026-11-17 decisions: he explains the branch, the push command, what GitHub updates, and the `gh pr create` command. Ask a worktree question only when the night's miss was git. Do not supply the command first. herdr is out. Worktrees stay.
+**Feedback loop.** A grade that stays in the chat does not coach the next session. After every grade, update the skill log in `STATUS.md` before the session ends: pattern, verdict (`strong`, `shaky`, `untested`), the evidence (drill file), and the one nit if any. Append one dated line to the grade trail and rewrite the path line if the next proof changed. Do not assign a numeric score. The next proof targets the shakiest pattern a screen would actually ask. A syllabus item comes after that, not instead of it. The same nit on two grades in a row is shaky even if both results passed: the next grade treats that nit as a fail until it is gone. A missing `ORDER BY`, a misspelled column name, or any other miss that is attention to detail rather than a concept he cannot rebuild, is named in the grade and does not keep a cold-correct pattern shaky. He set the `ORDER BY` rule on 2026-10-31 and the typo rule on 2026-11-08. The command still has to use the real name, or the database rejects it. A pattern is `strong` only after a correct cold redo on a later day, not after one assisted pass. The question stated before the attempt is the whole grade. Every fact that would fail is in that question. A criterion added after the answer cannot fail the attempt. The 2026-12-06 decision is the rule. Read `sql/quiz/log.md` at session open. A phone `pass` or `repaired` does not move the skill log. At the end of a Dell session, update `sql/quiz/progress.md`: which question to ask next, why, and any new bank item. Reps stay allowed. When he says he is wrapping up and has not named `session-feedback-loop`, tell him to call that skill and stop. Do not run it for him. After he names it, follow the 2026-11-08 and 2026-11-17 decisions: he explains the branch, the push command, what GitHub updates, and the `gh pr create` command. Ask a worktree question only when the night's miss was git. Do not supply the command first. herdr is out. Worktrees stay.
 
 ### Lean-too-hard triggers → what I should say
 
@@ -174,7 +174,7 @@ Honest critique of the plan you’re standing on — including ways *I* can fail
 1. One Dell proof a night. A coached introduction does not share the night with a cold redo.
 2. A later-day redo that only swaps the table or the column is not strong. He states what fails before opening the previous answer, on a surface that is not the same query. Opening the source YAML, a schema, or the model under grade is allowed.
 3. Do not add a phone card the same night he restates the idea. Add it when a later retrieval misses.
-4. Git steps before a push stay. The mandatory end-of-night worktree question does not. Ask it only when the night's miss was git.
+4. Git steps before a push stay. He names `session-feedback-loop` himself. The agent does not start that skill. A worktree question is asked only when the night's miss was git.
 5. Every SQL grade names the Snowflake difference, or "none." Every Dell session ends with one sentence on where the same check shows up in his work data.
 6. The STATUS path line states the next proof, what is shaky, and what stays parked. History stays in the grade trail.
 7. Once per week: work materialization five-liner in `STATUS.md`, and one Snowflake rewrite of a strong drill (mileage).
@@ -197,17 +197,23 @@ He is on Patreon Tier 2 as of 2026-11-17: $5 a month, 30,000 calls shared by the
 
 **Decision (2026-12-06, the question is the grade):** The question stated before the attempt is the whole grade. Every fact that would fail the proof is in that question. A criterion added after the answer cannot fail the attempt. Extra comments may be named and do not move a verdict. On 2026-12-06 he answered the freshness question that was asked: `loaded_at_field` looks at `fetched_at`, and it warns after that field is 1 day old. That answer is a pass. Source freshness moves to strong.
 
+**Decision (2026-12-11, narrow the rebuild):** The cold proof is not a rewrite of `int_results_with_standings`. File closed, he says three things: the `fct_driver_standings` grain is `season` and `driver_id`, because those are the fields in `standing_key`; the join columns are those two; joining on `round_num` drops races because that value is one snapshot round per season, not a row per race. The model file stays. A blank weekly five-liner or Snowflake rewrite does not fail a proof. Those stay mileage after the proof. `rebase-replays-your-commits` is a week return due 2026-12-12, not an open miss.
+
+**Decision (2026-12-11, he calls the skill):** This replaces the same-day close-out decision that had the skill write the pull request. That change is withdrawn. The 2026-11-08 wrap-up recital stays: before any push he says the branch, the exact push command, what GitHub updates, and the `gh pr create` command. `git push origin main` while the commit is on `working` does not run until he corrects it. He starts `session-feedback-loop` by naming it. "Wrapping up" is not the call. The agent tells him to call it and does not run the review, edit the record, or start the git steps until he does.
+
+**Decision (2026-12-11, agent workflows):** The thing to develop is a small set of workflows he can run on a warehouse task. The words he saw (harness, reasoning, graph, loop) are examples of the vocabulary, not the list to memorize. A new word counts when he can say which workflow it names. These workflows are Phase 4. They are not the current proof, not a phone card tonight, and not a new `STUDY_*` file. The 2026-11-08 "agent loop" stays the git worktree loop: one folder, one branch, he accepts or rejects the diff. Skills A–F stay the in-session practice until Phase 2 is boring.
+
 **Decision (2026-11-16):** Phone quiz efficacy. Same-day pass after a miss does not clear a card; it needs a later-day cold, then a ~7-day return, before Cleared. Ask next interleaves families and schedules spaced returns. After a final miss, optional teach-once if he asks; that does not clear. Prefer 2–3 cards per sit (`Another?`). Contrast cards `fetch-vs-pull` and `checkout-vs-pull` joined the bank for discrimination. Do not widen the bank for comfort — only missing concepts or approved contrast cards.
 
 **What he still does himself:** on a screen, write the SQL cold. The skill log is the list, not all of SQL. At work, AI may type the query; he states the grain, the constraints, and the check, then rejects a wrong join, a dead `GROUP BY`, or a missing column. Hand-writing algorithms, forecasts, or extractors is not the bar. Knowing which approach applies, and what breaks it, is the bar. Python, stats, DSA, a semantic layer, and the sports product stay behind that. Docker and AWS stay a lens for reading his specialist’s pipeline, not a second course.
 
 **Near-term success (updated 2026-12-01):** Phase 1 SQL patterns and the dbt grain / relationship / singular tests are largely **strong**. The live lane is:
 
-1. Later-day **source freshness** cold → strong.  
-2. Phase 2 queue, one proof a night: intermediate → incremental `fct_race_results` → macro in three models → CI.  
-3. Weekly: work materialization five-liner + Snowflake rewrite of one strong drill.  
-4. AI work limited to skills A–F inside those sessions. No Phase 4 build. No new sport. No pit stops or laps until Phase 2 is boring.  
-5. No new `STUDY_*` / buy-list expansion until (1) and one item of (2) exist.
+1. ~~Later-day **source freshness**~~ — strong on 2026-12-06.  
+2. Phase 2 queue, one proof a night: the 2026-12-11 standings-grain statement, then incremental `fct_race_results`, one macro in three models, then CI.  
+3. Weekly mileage, not a proof: work materialization five-liner + Snowflake rewrite of one strong drill. A blank week does not fail anything.  
+4. AI work limited to skills A–F inside those sessions. The agent workflows below stay parked in Phase 4. No Phase 4 build. No new sport. No pit stops or laps until Phase 2 is boring.  
+5. No new `STUDY_*` / buy-list expansion until the 2026-12-11 statement is a later-day cold pass.
 
 After Phase 2 is boring: Phase 4 AI infrastructure → Phase 4b content leverage.
 ---
@@ -253,7 +259,7 @@ There is **no special app or CLI called summon**. Two different places:
 Example — open a new chat on the F1 repo and paste:
 
 ```text
-Dell · teach mode · training partner · next proof: later-day cold chief pass, state the check without a walkthrough · when I wrap up, run the session-feedback-loop skill, then make me explain the git steps before the push · hold me to the STATUS skill log · read sql/quiz/log.md before assigning the next proof
+Dell · teach mode · training partner · next proof: later-day cold chief pass, state the check without a walkthrough · when I say I'm done, tell me to call session-feedback-loop and do not run it until I name it · after I call it, make me explain the git steps before the push · hold me to the STATUS skill log · read sql/quiz/log.md before assigning the next proof
 ```
 
 That tells the agent: you’re on the Dell, you want coaching (not “just do it”), what’s in scope this session, and which plan sections to follow. Then you run the actual `psql` / `dbt` commands **in the Dell terminal** (or ask the agent to guide you step-by-step while you type them).
@@ -475,6 +481,21 @@ Once that lane is done, call the trigger, teach why, then teach the smallest ver
 
 Log taken or skipped triggers in `STATUS.md` so the next chat does not rediscover them. The exit artifact for this phase is still `AI_WORKFLOW.md`: the prompts you reuse, the gates you refuse to skip, and which of those became a skill or a checker role.
 
+### Agent workflows (parked until this phase opens)
+
+Added 2026-12-11. These are the workflows to be able to run. A blog word is useful when it maps onto one of them in a sentence. Collecting the word is not the skill. This is not a framework to install, and it is not the git worktree loop from 2026-11-08.
+
+1. **Bound the run before it starts.** Write the goal, the files and tools the agent may touch, what done means, and the condition that stops it. If one of those is missing, the agent invents it and the work drifts. People call that bound a harness. This chat plus a skill file is one he already uses.
+2. **Separate decide, do, and check.** He states the approach. The agent edits. The check uses a written rubric and does not rewrite the work. A result he cannot restate has not been checked. A longer reasoning trace does not replace that check. Skills A and C are this workflow now.
+3. **Give the smallest context that contains the decision.** The error, the file, and a few rows. Extra history and extra files make the agent answer a different question. Skill B is this workflow now.
+4. **Put a person on the irreversible step.** Commit, push, merge, publish, delete, or spend. The agent proposes the diff. He accepts it. The git recital before a push is this workflow now.
+5. **Turn a repeated judgment into a file.** The third time the same instructions show up, write a skill. A one-off stays a prompt. A second agent earns its place only when its job is narrower than the first: one produces, one checks. Asking two models the same open question is two drafts.
+6. **Stop.** Repeat observe, act, and check only until the stop condition hits: the test passes, he can restate the change, or a named failure. "Keep going until it looks good" is the failure mode. `session-feedback-loop` is one loop with a stop, and he starts it by naming it.
+
+**Vocabulary.** When a new word shows up (tool use, context window, system prompt, skill, rubric, evaluator, trace, graph, guardrail, human-in-the-loop, or the four above), he says which workflow it names. If he cannot, that word is the gap. The word does not get its own card or its own week.
+
+The proof, once Phase 4 is open, is one warehouse task written up in `AI_WORKFLOW.md`: the bound he set, the run inside it, and one suggestion he rejected because it failed the check. No new study file before the 2026-12-11 standings statement is a later-day cold pass.
+
 ### Weekly AI practice (tied to this repo)
 
 | Use | Do this | Verification gate |
@@ -594,7 +615,7 @@ Protect SQL + dbt as first-class **in the near-term lane**; systems / AI craft /
 
 **Current warehouse add:** qualifying (`staging.stg_qualifying`, `marts.fct_qualifying_results`), driver standings (`staging.stg_standings`, `marts.fct_driver_standings`, 268 rows), and constructors (`staging.stg_constructors`, `marts.dim_constructor`, 20 rows). Drill 010 (2024 constructor race points) is in [pull request #11](https://github.com/dmhigdon8/f1-data-engineering/pull/11). Tests for the new models are still deferred. Pit stops, lap times, and a new sport stay parked.
 
-**Near-term lane (2026-12-01):** clear freshness, then Phase 2. Weekly: work five-liner + Snowflake rewrite. AI = skills A–F only. No Phase 4 / new sport / new STUDY files until freshness strong + one Phase 2 proof.
+**Near-term lane (2026-12-11):** freshness is strong. Next proof is the standings-grain statement, file closed. Weekly five-liner and Snowflake rewrite are mileage. AI = skills A–F only. Agent workflows stay parked in Phase 4. No Phase 4 build, new sport, or new STUDY file until that statement is a cold pass.
 
 1. ~~Drills 001–009 and the singular duplicate-driver-race test~~ — done.  
 2. ~~Drill 010, constructor points join~~ — done.  
@@ -604,6 +625,6 @@ Protect SQL + dbt as first-class **in the near-term lane**; systems / AI craft /
 6. **Weekly required:** work materialization five-liner + Snowflake rewrite of one strong drill — log both in `STATUS.md`.  
 7. Book / architecture: [`LEARNING_LIBRARY.md`](LEARNING_LIBRARY.md), [`STUDY_ARCHITECTURE.md`](STUDY_ARCHITECTURE.md) (≤2h; MMA grain OK; freeze new STUDY/buy-list).  
 8. Phone: [`sql/quiz/BOT.md`](sql/quiz/BOT.md). Open misses first (`rebase` still open); after that miss clears, bias spaced returns to SQL/dbt. Grade only what the card asked.  
-9. **Git wrap-up:** explain push / PR before running. See the 2026-11-08 decision.
+9. **Git wrap-up:** he names `session-feedback-loop`. Do not run it for him. Then he explains push / PR before the command. See the 2026-11-08 decision.
 
 You’re on the **Dell XPS (Ubuntu)**. Prefer that machine for learning sessions; Mac remains the backup.
