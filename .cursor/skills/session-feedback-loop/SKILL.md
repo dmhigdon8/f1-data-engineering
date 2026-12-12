@@ -5,6 +5,7 @@ description: >-
   the learning plan and phone quiz, and add only those. Run only when he
   names session-feedback-loop. Do not run it because he said he is wrapping
   up, done for the night, or closing the session.
+disable-model-invocation: true
 ---
 
 # Session feedback loop
